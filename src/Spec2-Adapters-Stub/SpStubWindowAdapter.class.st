@@ -41,6 +41,10 @@ SpStubWindowAdapter >> buildWidget [
 SpStubWindowAdapter >> centered [
 ]
 
+{ #category : 'protocol' }
+SpStubWindowAdapter >> centeredRelativeTo: aWindowPresenter [
+]
+
 { #category : 'factory' }
 SpStubWindowAdapter >> close [
 ]
@@ -81,6 +85,10 @@ SpStubWindowAdapter >> maximize [
 SpStubWindowAdapter >> minimize [
 ]
 
+{ #category : 'protocol' }
+SpStubWindowAdapter >> moveTo: aPoint [
+]
+
 { #category : 'factory' }
 SpStubWindowAdapter >> open [
 
@@ -95,6 +103,10 @@ SpStubWindowAdapter >> openWithDeferredAction: aBlock [
 
 { #category : 'protocol' }
 SpStubWindowAdapter >> rebuildWithSpecLayout: aSpecLayout [
+]
+
+{ #category : 'protocol' }
+SpStubWindowAdapter >> resize: aPoint [
 ]
 
 { #category : 'protocol' }
