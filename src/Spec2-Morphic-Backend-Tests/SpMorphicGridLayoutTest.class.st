@@ -439,6 +439,56 @@ SpMorphicGridLayoutTest >> testAlignedColumnNestedPresenterLayoutReplacementUpda
 ]
 
 { #category : 'tests' }
+SpMorphicGridLayoutTest >> testAlignedColumnNumberInputShrinksWhenPanelNarrows [
+
+	| presenter input button window |
+	presenter := SpPresenter new.
+	input := presenter newNumberInput.
+	button := presenter newButton
+		label: 'OK';
+		yourself.
+	presenter layout: (SpGridLayout new
+		beColumnNotHomogeneous;
+		column: 1 withConstraints: [ :c | c beExpand; hAlignEnd ];
+		add: input atPoint: 1 @ 1;
+		add: button atPoint: 2 @ 1;
+		yourself).
+
+	window := presenter open.
+	[
+		window adapter widget extent: 600 @ 150.
+		window adapter widget doLayoutIn: (0 @ 0 extent: 600 @ 150).
+		window adapter widget extent: 300 @ 150.
+		window adapter widget doLayoutIn: (0 @ 0 extent: 300 @ 150).
+		self assert: input adapter widget bounds right <= button adapter widget bounds left ]
+		ensure: [ window close ]
+]
+
+{ #category : 'tests' }
+SpMorphicGridLayoutTest >> testAlignedColumnStyledTextInputKeepsStyledWidth [
+
+	| app presenter input window |
+	app := SpApplication new.
+	app addStyleSheetFromString: '.wideInput [ Geometry { #width: 150 } ]'.
+	presenter := SpPresenter newApplication: app.
+	input := presenter newTextInput
+		addStyle: 'wideInput';
+		yourself.
+	presenter layout: (SpGridLayout new
+		beColumnNotHomogeneous;
+		column: 1 withConstraints: [ :c | c hAlignStart ];
+		add: input atPoint: 1 @ 1;
+		yourself).
+
+	window := presenter open.
+	[
+		window adapter widget extent: 400 @ 150.
+		window adapter widget doLayoutIn: (0 @ 0 extent: 400 @ 150).
+		self assert: input adapter widget width equals: 150 ]
+		ensure: [ window close ]
+]
+
+{ #category : 'tests' }
 SpMorphicGridLayoutTest >> testColumnSpacingOfAnExpandedColumnStaysInsideTheGrid [
 
 	| layout |
