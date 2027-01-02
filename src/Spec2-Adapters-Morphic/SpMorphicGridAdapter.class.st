@@ -56,8 +56,7 @@ SpMorphicGridAdapter >> basicApplyChildrenAlignmentTo: aWidget constraints: cons
 
 	| alignmentWidget |	
 	constraints hasAlignment ifFalse: [ ^ aWidget ].
-	((aWidget isKindOf: RubScrolledTextMorph) and: [
-		aWidget hResizing = #spaceFill and: [ aWidget vResizing = #spaceFill ] ])
+	((aWidget isKindOf: RubScrolledTextMorph) and: [ aWidget hResizing = #spaceFill ])
 		ifTrue: [ ^ aWidget ].
 	
 	(aWidget isKindOf: RubScrolledTextMorph) ifFalse: [

@@ -342,6 +342,30 @@ SpMorphicGridLayoutTest >> testAlignedColumnButtonLabelChangeDoesNotOverlapNextC
 ]
 
 { #category : 'tests' }
+SpMorphicGridLayoutTest >> testAlignedColumnFixedHeightStyledTextInputKeepsStyledWidth [
+
+	| app presenter input window |
+	app := SpApplication new.
+	app addStyleSheetFromString: '.wideInput [ Geometry { #width: 150, #vResizing: false } ]'.
+	presenter := SpPresenter newApplication: app.
+	input := presenter newTextInput
+		addStyle: 'wideInput';
+		yourself.
+	presenter layout: (SpGridLayout new
+		beColumnNotHomogeneous;
+		column: 1 withConstraints: [ :c | c hAlignStart ];
+		add: input atPoint: 1 @ 1;
+		yourself).
+
+	window := presenter open.
+	[
+		window adapter widget extent: 400 @ 150.
+		window adapter widget doLayoutIn: (0 @ 0 extent: 400 @ 150).
+		self assert: input adapter widget width equals: 150 ]
+		ensure: [ window close ]
+]
+
+{ #category : 'tests' }
 SpMorphicGridLayoutTest >> testAlignedColumnHiddenLabelDoesNotExpandEmptyColumn [
 
 	| presenter label input window grid |
